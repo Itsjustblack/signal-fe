@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+@theme {
+	--font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+	--font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+	--color-canvas: #f7f7f5;
+	--color-surface: #ffffff;
+	--color-ink: #1a181f;
+	--color-muted: #5c5966;
+	--color-faint: #9a97a3;
+	--color-line: #e6e3ea;
+	--color-line-soft: #f1f0ef;
+
+	--color-brand: #b1f648;
+	--color-brand-deep: #93d92c;
+	--color-brand-soft: #eafccb;
+
+	--color-now: #047857;
+	--color-now-soft: #e6f5ef;
+	--color-nurture: #b45309;
+	--color-nurture-soft: #fdf1e2;
+	--color-out: #5b6472;
+	--color-out-soft: #eef0f4;
+	--color-danger: #dc2626;
+	--color-danger-soft: #fdecec;
+}
+
+@layer base {
+	html {
+		-webkit-text-size-adjust: 100%;
+		scroll-behavior: smooth;
+	}
+
+	body {
+		background-color: var(--color-canvas);
+		color: var(--color-ink);
+		font-family: var(--font-sans);
+		-webkit-font-smoothing: antialiased;
+	}
+
+	::selection {
+		background-color: color-mix(in srgb, var(--color-brand) 45%, transparent);
+	}
+
+	:focus-visible {
+		outline: 2px solid var(--color-ink);
+		outline-offset: 2px;
+		border-radius: 4px;
+	}
+
+	/* Every stage colour reads the same in the table, the donut and the stat cards. */
+	[data-stage="now"] {
+		--stage: var(--color-now);
+		--stage-soft: var(--color-now-soft);
+	}
+	[data-stage="nurture"] {
+		--stage: var(--color-nurture);
+		--stage-soft: var(--color-nurture-soft);
+	}
+	[data-stage="out"] {
+		--stage: var(--color-out);
+		--stage-soft: var(--color-out-soft);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+
+	*,
+	*::before,
+	*::after {
+		transition-duration: 0.01ms !important;
+	}
+}
